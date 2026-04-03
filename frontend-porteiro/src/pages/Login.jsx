@@ -40,7 +40,6 @@ export default function Login() {
       }
       localStorage.setItem('token', data.accessToken);
       localStorage.setItem('usuario', JSON.stringify(data.usuario));
-      toast.success('Bem-vindo ao sistema de portaria');
       navigate('/');
     } catch (err) {
       toast.error(err.response?.data?.erro || 'Erro ao fazer login');
