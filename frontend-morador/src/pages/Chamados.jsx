@@ -3,6 +3,7 @@ import Button from '../components/Button';
 import { chamados } from '../api';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
+import { formatarStatusChamado } from '../constants/status';
 
 export default function Chamados() {
   const [lista, setLista] = useState([]);
@@ -41,7 +42,7 @@ export default function Chamados() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                 <h3>#{c.id} - {c.titulo}</h3>
-                <span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: c.status === 'resolvido' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{c.status}</span>
+                <span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: c.status === 'resolvido' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{formatarStatusChamado(c.status)}</span>
               </div>
               <p style={{ color: 'var(--text-muted)', marginBottom: 8 }}>{c.descricao}</p>
               {c.resposta && <p style={{ padding: 12, background: 'rgba(0,102,255,0.1)', borderRadius: 8 }}><strong>Resposta:</strong> {c.resposta}</p>}

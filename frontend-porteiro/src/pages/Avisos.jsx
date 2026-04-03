@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { avisos } from '../api';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
-
-const TIPOS = ['geral', 'urgente', 'manutencao', 'evento'];
+import { TIPOS_AVISOS, formatarTipoAviso } from '../constants/status';
 
 export default function Avisos() {
   const [lista, setLista] = useState([]);
@@ -43,7 +42,7 @@ export default function Avisos() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                 <h3>{a.titulo}</h3>
-                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.data_publicacao && format(new Date(a.data_publicacao), 'dd/MM/yyyy')} • {a.tipo}</span>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.data_publicacao && format(new Date(a.data_publicacao), 'dd/MM/yyyy')} • {formatarTipoAviso(a.tipo)}</span>
               </div>
               <p style={{ color: 'var(--text-muted)', whiteSpace: 'pre-wrap' }}>{a.descricao}</p>
             </div>
@@ -56,7 +55,7 @@ export default function Avisos() {
           <div style={{ background: 'var(--bg-card)', padding: 24, borderRadius: 16, width: 500 }}>
             <h3 style={{ marginBottom: 16 }}>Novo Aviso</h3>
             <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }}>
-              {TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
+              {TIPOS_AVISOS.map((t) => <option key={t} value={t}>{formatarTipoAviso(t)}</option>)}
             </select>
             <input type="text" value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} placeholder="Título" style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }} />
             <textarea value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} placeholder="Descrição" rows={5} style={{ width: '100%', padding: 10, marginBottom: 16, borderRadius: 8, background: 'var(--bg)' }} />

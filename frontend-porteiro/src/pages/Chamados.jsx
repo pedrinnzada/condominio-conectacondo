@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { chamados } from '../api';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
+import { formatarStatusChamado } from '../constants/status';
 
 export default function Chamados() {
   const [lista, setLista] = useState([]);
@@ -56,7 +57,7 @@ export default function Chamados() {
                 <tr key={c.id} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                   <td style={{ padding: 14 }}>{c.morador_nome}<br /><small style={{ color: 'var(--text-muted)' }}>Bloco {c.bloco} Apt {c.apartamento}</small></td>
                   <td style={{ padding: 14 }}>{c.titulo}</td>
-                  <td style={{ padding: 14 }}><span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: c.status === 'resolvido' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{c.status}</span></td>
+                  <td style={{ padding: 14 }}><span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: c.status === 'resolvido' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{formatarStatusChamado(c.status)}</span></td>
                   <td style={{ padding: 14 }}>{c.criado_em && format(new Date(c.criado_em), 'dd/MM/yyyy HH:mm')}</td>
                   <td style={{ padding: 14 }}>
                     <button onClick={() => setModalResp(c)} style={{ padding: '6px 12px', background: 'var(--primary)', border: 'none', borderRadius: 6 }}>Responder</button>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { visitantes, usuarios } from '../api';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
+import { formatarStatusVisitante } from '../constants/status';
 
 export default function Visitantes() {
   const [lista, setLista] = useState([]);
@@ -92,7 +93,7 @@ export default function Visitantes() {
                   <td style={{ padding: 14 }}>{v.nome}<br /><small style={{ color: 'var(--text-muted)' }}>{v.documento}</small></td>
                   <td style={{ padding: 14 }}>{v.morador_nome} - Bloco {v.bloco} Apt {v.apartamento}</td>
                   <td style={{ padding: 14, fontFamily: 'monospace' }}>{v.codigo_liberacao}</td>
-                  <td style={{ padding: 14 }}><span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: v.status === 'saiu' ? 'rgba(100,100,100,0.3)' : v.status === 'entrou' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{v.status}</span></td>
+                  <td style={{ padding: 14 }}><span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: v.status === 'saiu' ? 'rgba(100,100,100,0.3)' : v.status === 'entrou' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{formatarStatusVisitante(v.status)}</span></td>
                   <td style={{ padding: 14 }}>
                     {v.status === 'liberado' && <button onClick={() => registrarEntrada(v.id)} style={{ marginRight: 8, padding: '6px 12px', background: 'var(--success)', border: 'none', borderRadius: 6 }}>Entrada</button>}
                     {v.status === 'entrou' && <button onClick={() => registrarSaida(v.id)} style={{ padding: '6px 12px', background: 'var(--primary)', border: 'none', borderRadius: 6 }}>Saída</button>}

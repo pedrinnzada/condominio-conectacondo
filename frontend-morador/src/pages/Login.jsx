@@ -43,8 +43,10 @@ export default function Login() {
       }
       localStorage.setItem('token', data.accessToken);
       localStorage.setItem('usuario', JSON.stringify(data.usuario));
-      toast.success('Bem-vindo de volta!');
-      navigate('/');
+      setTimeout(() => {
+        toast.success('Bem-vindo de volta!', { duration: 2000 });
+        navigate('/');
+      }, 2000); 
     } catch (err) {
       toast.error(err.response?.data?.erro || 'Erro ao fazer login');
     } finally {

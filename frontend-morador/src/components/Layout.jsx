@@ -179,6 +179,24 @@ export default function Layout() {
           }
           .sidebar.open { transform: translateX(0); }
           .main-content { padding: 1.5rem; padding-bottom: 80px; }
+          .table-container { -webkit-overflow-scrolling: touch; }
+        }
+        .table-container {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255,255,255,0.2) transparent;
+        }
+        .table-container::-webkit-scrollbar {
+          height: 8px;
+        }
+        .table-container::-webkit-scrollbar-track {
+          background: rgba(0,0,0,0.2);
+          border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+          background: rgba(255,255,255,0.2);
+          border-radius: 4px;
         }
       `}</style>
     </div>

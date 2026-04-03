@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { encomendas, usuarios } from '../api';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
-
-const TIPOS = ['carta', 'pacote', 'documento', 'entrega'];
+import { formatarStatusEncomenda } from '../constants/status';
 
 export default function Encomendas() {
   const [lista, setLista] = useState([]);
@@ -64,7 +63,7 @@ export default function Encomendas() {
                   <td style={{ padding: 14 }}>{e.morador_nome}<br /><small style={{ color: 'var(--text-muted)' }}>Bloco {e.bloco} Apt {e.apartamento}</small></td>
                   <td style={{ padding: 14 }}>{e.tipo}</td>
                   <td style={{ padding: 14, fontFamily: 'monospace' }}>{e.codigo_retirada}</td>
-                  <td style={{ padding: 14 }}><span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: e.status === 'retirado' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{e.status}</span></td>
+                  <td style={{ padding: 14 }}><span style={{ padding: '4px 8px', borderRadius: 6, fontSize: 12, background: e.status === 'retirado' ? 'rgba(52,199,89,0.2)' : 'rgba(255,149,0,0.2)' }}>{formatarStatusEncomenda(e.status)}</span></td>
                   <td style={{ padding: 14 }}>{e.data_recebimento && format(new Date(e.data_recebimento), 'dd/MM/yyyy HH:mm')}</td>
                   <td style={{ padding: 14 }}>
                     {e.status === 'na_portaria' && (

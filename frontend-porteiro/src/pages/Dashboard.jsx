@@ -3,6 +3,7 @@ import { Calendar, Package, Users, MessageSquare } from 'lucide-react';
 import { dashboard } from '../api';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { formatarTipo } from '../constants/areas';
 
 const cards = [
   { key: 'reservasPendentes', icon: Calendar, label: 'Reservas Pendentes', color: '#0066ff' },
@@ -82,7 +83,7 @@ export default function Dashboard() {
             <ul style={{ listStyle: 'none' }}>
               {data.ultimasReservas.map((r) => (
                 <li key={r.id} style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                  <strong>{r.morador_nome}</strong> - {r.tipo_area} - {r.data && format(new Date(r.data), "dd/MM/yyyy", { locale: ptBR })}
+                  <strong>{r.morador_nome}</strong> - {formatarTipo(r.tipo_area)} - {r.data && format(new Date(r.data), "dd/MM/yyyy", { locale: ptBR })}
                 </li>
               ))}
             </ul>

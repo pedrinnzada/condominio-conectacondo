@@ -31,8 +31,8 @@ export default function Visitantes() {
         </Button>
       </div>
       {loading ? <p>Carregando...</p> : (
-        <div style={{ background: 'var(--bg-card)', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+<div className="table-container" style={{ background: 'var(--bg-card)', borderRadius: 'var(--radius)', overflow: 'auto' }}>
+          <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'rgba(0,0,0,0.2)' }}>
                 <th style={{ padding: 14, textAlign: 'left' }}>Nome</th>

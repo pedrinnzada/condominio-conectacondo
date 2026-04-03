@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { avisos } from '../api';
 import { format } from 'date-fns';
+import { formatarTipoAviso } from '../constants/status';
 
 export default function Avisos() {
   const [lista, setLista] = useState([]);
@@ -25,7 +26,7 @@ export default function Avisos() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                 <h3>{a.titulo}</h3>
-                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.data_publicacao && format(new Date(a.data_publicacao), 'dd/MM/yyyy')} • {a.tipo}</span>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.data_publicacao && format(new Date(a.data_publicacao), 'dd/MM/yyyy')} • {formatarTipoAviso(a.tipo)}</span>
               </div>
               <p style={{ color: 'var(--text-muted)', whiteSpace: 'pre-wrap' }}>{a.descricao}</p>
             </div>

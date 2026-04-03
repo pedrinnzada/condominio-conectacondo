@@ -3,8 +3,8 @@ import { reservas, usuarios } from '../api';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import toast from 'react-hot-toast';
-
-const TIPOS = ['Churrasqueira', 'Salão', 'Quadra', 'Área Gourmet'];
+import { TIPOS_NORMALIZADOS, formatarTipo, normalizarTipo } from '../constants/areas';
+import { formatarStatusReserva } from '../constants/status';
 
 export default function Reservas() {
   const [lista, setLista] = useState([]);
@@ -37,8 +37,8 @@ export default function Reservas() {
   };
 
   const enviarBloquear = () => {
-    reservas.bloquearData({ ...bloquearData, data_fim: bloquearData.data_fim || bloquearData.data_inicio })
-      .then(() => { toast.success('Data bloqueada'); setModalBloquear(false); setBloquearData({ tipo_area: 'Churrasqueira', data_inicio: '', data_fim: '', motivo: '' }); });
+    reservas.bloquearData({ ...bloquearData, tipo_area: normalizarTipo(bloquearData.tipo_area), data_fim: bloquearData.data_fim || bloquearData.data_inicio })
+      .then(() => { toast.success('Data bloqueada'); setModalBloquear(false); setBloquearData({ tipo_area: 'churrasqueira', data_inicio: '', data_fim: '', motivo: '' }); });
   };
 
   return (
@@ -86,7 +86,7 @@ export default function Reservas() {
               {lista.map((r) => (
                 <tr key={r.id} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                   <td style={{ padding: 14 }}>{r.morador_nome}<br /><small style={{ color: 'var(--text-muted)' }}>Bloco {r.bloco} Apt {r.apartamento}</small></td>
-                  <td style={{ padding: 14 }}>{r.tipo_area}</td>
+                  <td style={{ padding: 14 }}>{formatarTipo(r.tipo_area)}</td>
                   <td style={{ padding: 14 }}>{r.data && format(new Date(r.data), "dd/MM/yyyy", { locale: ptBR })}</td>
                   <td style={{ padding: 14 }}>{r.hora_inicio} - {r.hora_fim}</td>
                   <td style={{ padding: 14 }}><span style={{
@@ -94,7 +94,7 @@ export default function Reservas() {
                     borderRadius: 6,
                     fontSize: 12,
                     background: r.status === 'aprovado' ? 'rgba(52,199,89,0.2)' : r.status === 'recusado' ? 'rgba(255,59,48,0.2)' : 'rgba(255,149,0,0.2)',
-                  }}>{r.status}</span></td>
+                  }}>{formatarStatusReserva(r.status)}</span></td>
                   {filtro === 'pendente' && r.status === 'pendente' && (
                     <td style={{ padding: 14 }}>
                       <button onClick={() => aprovar(r.id)} style={{ marginRight: 8, padding: '6px 12px', background: 'var(--success)', border: 'none', borderRadius: 6, color: 'white' }}>Aprovar</button>
@@ -113,7 +113,7 @@ export default function Reservas() {
           <div style={{ background: 'var(--bg-card)', padding: 24, borderRadius: 16, width: 400 }}>
             <h3 style={{ marginBottom: 16 }}>Bloquear Data</h3>
             <select value={bloquearData.tipo_area} onChange={(e) => setBloquearData({ ...bloquearData, tipo_area: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }}>
-              {TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
+              {TIPOS_NORMALIZADOS.map((t) => <option key={t} value={t}>{formatarTipo(t)}</option>)}
             </select>
             <input type="date" value={bloquearData.data_inicio} onChange={(e) => setBloquearData({ ...bloquearData, data_inicio: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }} />
             <input type="date" value={bloquearData.data_fim} onChange={(e) => setBloquearData({ ...bloquearData, data_fim: e.target.value })} placeholder="Data fim" style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }} />
