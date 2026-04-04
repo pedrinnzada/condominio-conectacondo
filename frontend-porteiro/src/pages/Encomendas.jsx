@@ -7,11 +7,18 @@ import { formatarStatusEncomenda } from '../constants/status';
 export default function Encomendas() {
   const [lista, setLista] = useState([]);
   const [usuariosList, setUsuariosList] = useState([]);
+  const [blocoFiltro, setBlocoFiltro] = useState('');
+  const [aptFiltro, setAptFiltro] = useState('');
+  
+
+
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(false);
   const [modalRetirar, setModalRetirar] = useState(null);
   const [form, setForm] = useState({ id_morador: '', tipo: 'pacote', descricao: '' });
   const [codigoRetirada, setCodigoRetirada] = useState('');
+
+
 
   const carregar = () => {
     setLoading(true);
@@ -103,6 +110,8 @@ export default function Encomendas() {
               <option value="">Selecione o morador</option>
               {usuariosList.map((u) => <option key={u.id} value={u.id}>{u.nome} - Bloco {u.bloco} Apt {u.apartamento}</option>)}
             </select>
+
+
             <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }}>
               {['pacote', 'carta', 'encomenda grande', 'remédio'].map((t) => (
                 <option key={t} value={t}>

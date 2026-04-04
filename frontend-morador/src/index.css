@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
-
 :root {
+  /* Dark theme (default) */
   --bg: #0a0a0f;
   --bg-card: #12121a;
   --bg-hover: #1a1a24;
@@ -16,10 +16,30 @@
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
+:root[data-theme='light'] {
+  /* Light theme */
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-hover: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -45,7 +65,7 @@ input,
 select,
 textarea {
   font-family: inherit;
-  color: white;
+  color: var(--text);
 }
 
 /* Buttons */
@@ -60,6 +80,13 @@ textarea {
   font-size: 14px;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid transparent;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
 }
 
 .btn:disabled {
@@ -68,7 +95,7 @@ textarea {
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
+  background: transparent;
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }

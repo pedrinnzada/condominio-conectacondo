@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Calendar, Package, Users, MessageSquare, UserCircle, Bell, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Calendar, Package, Users, MessageSquare, UserCircle, Bell, LogOut, Menu, X, Sun, Moon } from 'lucide-react';
 import { useSocket } from '../hooks/useSocket';
 import toast, { Toaster } from 'react-hot-toast';
 
@@ -18,7 +18,21 @@ const nav = [
 export default function Layout() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [theme, setTheme] = useState('dark');
   const user = JSON.parse(localStorage.getItem('usuario') || '{}');
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    setTheme(savedTheme);
+    document.documentElement.dataset.theme = savedTheme;
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    document.documentElement.dataset.theme = newTheme;
+    localStorage.setItem('theme', newTheme);
+  };
 
   // Inicializa o Socket para notificações globais da Portaria
   useSocket(user.id, {
@@ -54,6 +68,9 @@ export default function Layout() {
         <div className="sidebar-brand">
           <span className="sidebar-logo">Portaria</span>
           <span className="sidebar-sublogo">Painel Administrativo</span>
+          <button className="theme-toggle" onClick={toggleTheme} title={`Mudar para tema ${theme === 'dark' ? 'claro' : 'escuro'}`} aria-label="Toggle theme">
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
         </div>
         <nav className="sidebar-nav">
           {nav.map(({ to, icon: Icon, label }) => (
@@ -82,6 +99,25 @@ export default function Layout() {
       </main>
       <style>{`
         .layout { display: flex; min-height: 100vh; }
+        .theme-toggle {
+          margin-left: auto;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: transparent;
+          color: var(--text-muted);
+          border: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+        }
+        .theme-toggle:hover {
+          background: var(--bg-hover);
+          color: var(--text);
+          transform: rotate(180deg);
+        }
         .sidebar-toggle {
           display: none;
           position: fixed;
