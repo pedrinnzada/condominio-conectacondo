@@ -7,7 +7,10 @@ export default function Moradores() {
   const [loading, setLoading] = useState(true);
   const [busca, setBusca] = useState('');
   const [modal, setModal] = useState(false);
-  const [form, setForm] = useState({ nome: '', email: '', telefone: '', bloco: '', apartamento: '', senha: 'Morador@123' });
+  const [form, setForm] = useState({ nome: '', email: '', telefone: '', bloco: '', apartamento: '', senha: '' });
+
+
+
 
   const carregar = () => {
     setLoading(true);
@@ -20,7 +23,9 @@ export default function Moradores() {
 
   const criar = () => {
     if (!form.nome || !form.email) { toast.error('Preencha nome e email'); return; }
-    usuarios.criar(form).then(() => { toast.success('Morador cadastrado'); setModal(false); setForm({ nome: '', email: '', telefone: '', bloco: '', apartamento: '', senha: 'Morador@123' }); carregar(); }).catch((e) => toast.error(e.response?.data?.erro));
+    usuarios.criar(form).then(() => { toast.success('Morador cadastrado'); setModal(false); setForm({ nome: '', email: '', telefone: '', bloco: '', apartamento: '' }); carregar(); }).catch((e) => toast.error(e.response?.data?.erro));
+
+
   };
 
   return (
@@ -70,12 +75,13 @@ export default function Moradores() {
             <input type="text" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} placeholder="Nome" style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }} />
             <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email" style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }} />
             <input type="tel" value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value })} placeholder="Telefone" style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }} />
-            <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
-              <input type="text" value={form.bloco} onChange={(e) => setForm({ ...form, bloco: e.target.value })} placeholder="Bloco" style={{ flex: 1, padding: 10, borderRadius: 8, background: 'var(--bg)' }} />
-              <input type="text" value={form.apartamento} onChange={(e) => setForm({ ...form, apartamento: e.target.value })} placeholder="Apartamento" style={{ marginLeft: 10, flex: 1, padding: 10, borderRadius: 8, background: 'var(--bg)' }} />
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
+              <input type="text" value={form.bloco} onChange={(e) => setForm({ ...form, bloco: e.target.value })} placeholder="Bloco" style={{ padding: 10, borderRadius: 8, background: 'var(--bg)' }} />
+              <input type="text" value={form.apartamento} onChange={(e) => setForm({ ...form, apartamento: e.target.value })} placeholder="Apartamento" style={{width: '100%', padding: 10, borderRadius: 8, background: 'var(--bg)' }} />
             </div>
             <input type="password" value={form.senha} onChange={(e) => setForm({ ...form, senha: e.target.value })} placeholder="Senha" style={{ width: '100%', padding: 10, marginBottom: 16, borderRadius: 8, background: 'var(--bg)' }} />
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+
               <button onClick={() => setModal(false)} style={{ fontWeight: 'bold', padding: '10px 20px', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 16, }}>Cancelar</button>
               <button onClick={criar} style={{ fontWeight: 'bold', color: 'white', backgroundColor: 'rgba(35, 55, 165, 0.99)', padding: '10px 20px', borderRadius: 16, }}>Cadastrar</button>
             </div>

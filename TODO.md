@@ -8,6 +8,11 @@
 3. [ ] Test in browser: cd frontend-porteiro && npm run dev
 4. [ ] Complete
 
-Backend routes/controllers/services ready. Test navigation to /encomendas and "Registrar Encomenda" button.
+✅ Encomendas fixed.
+
+✅ **New Fix: Moradores.jsx** - Empty senha field, fixed bloco/apto grid layout (no overflow).
+
+Test: cd frontend-porteiro && npm run dev → Moradores → Novo Morador modal.
+
 
 
