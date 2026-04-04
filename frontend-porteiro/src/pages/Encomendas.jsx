@@ -18,9 +18,18 @@ export default function Encomendas() {
     Promise.all([
       encomendas.listar(),
       usuarios.listar({ tipo: 'morador' }).catch(() => ({ data: [] })),
-    ])
-      .then(([e, u]) => { setLista(e.data); setUsuariosList(u.data); })
+    ]).catch((error) => {
+      console.error('Erro ao carregar encomendas:', error);
+      toast.error('Erro ao carregar dados');
+    })
+
+      .then(([e, u]) => { 
+        setLista(e.data || []); 
+        setUsuariosList(u.data || []); 
+      })
+
       .finally(() => setLoading(false));
+
   };
 
   useEffect(() => carregar(), []);
@@ -34,7 +43,10 @@ export default function Encomendas() {
     encomendas.retirar(modalRetirar.id, codigoRetirada).then(() => { toast.success('Retirada registrada'); setModalRetirar(null); setCodigoRetirada(''); carregar(); }).catch((e) => toast.error(e.response?.data?.erro));
   };
 
+  const [error, setError] = useState(null);
+
   const naPortaria = lista.filter((e) => e.status === 'na_portaria');
+
 
   return (
     <div className="animate-in">
@@ -44,7 +56,13 @@ export default function Encomendas() {
           Registrar Encomenda
         </button>
       </div>
-      {loading ? <p>Carregando...</p> : (
+      {error ? (
+        <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--danger)' }}>
+          <p>Erro ao carregar encomendas: {error.message || error}</p>
+          <button onClick={carregar} style={{ marginTop: 12, padding: '8px 16px', background: 'var(--primary)', color: 'white', border: 'none', borderRadius: 6 }}>Tentar novamente</button>
+        </div>
+      ) : loading ? <p>Carregando...</p> : (
+
         <div style={{ background: 'var(--bg-card)', borderRadius: 'var(--radius)', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.06)' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -86,8 +104,13 @@ export default function Encomendas() {
               {usuariosList.map((u) => <option key={u.id} value={u.id}>{u.nome} - Bloco {u.bloco} Apt {u.apartamento}</option>)}
             </select>
             <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }}>
-              {TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
+              {['pacote', 'carta', 'encomenda grande', 'remédio'].map((t) => (
+                <option key={t} value={t}>
+                  {t.charAt(0).toUpperCase() + t.slice(1).replace(/ /g, ' ')}
+                </option>
+              ))}
             </select>
+
             <input type="text" value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} placeholder="Descrição (opcional)" style={{ width: '100%', padding: 10, marginBottom: 16, borderRadius: 8, background: 'var(--bg)' }} />
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
               <button onClick={() => setModal(false)} style={{ fontWeight: 'bold', padding: '10px 20px', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 16, }}>Cancelar</button>
