@@ -138,7 +138,7 @@ export default function Encomendas() {
                 />
               </div>
               {selectedMorador && (
-                <div style={{ padding: 12, background: 'rgba(35, 55, 165, 0.1)', borderRadius: 8, marginTop: 8, border: '1px solid rgba(35, 55, 165, 0.3)' }}>
+                <div style={{color:'white', padding: 12, background: 'rgba(35, 55, 165, 0.1)', borderRadius: 8, marginTop: 8, border: '1px solid rgba(35, 55, 165, 0.3)' }}>
                   Selecionado: <strong>{selectedMorador.nome}</strong> - Bloco {selectedMorador.bloco} Apt {selectedMorador.apartamento}
                   <button onClick={() => { setSelectedMorador(null); setForm({ ...form, id_morador: '' }); }} style={{ marginLeft: 12, padding: '4px 8px', background: 'var(--danger)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12 }}>Remover</button>
                 </div>
@@ -164,8 +164,12 @@ export default function Encomendas() {
                         border: '1px solid rgba(255,255,255,0.1)',
                         borderRadius: 8,
                         textAlign: 'left',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        color: 'white'
                       }}
+
+                      hoverstyle={{ 
+                        background: 'rgba(35, 55, 165, 0.1)' }}
                     >
                       {u.nome} - Bloco {u.bloco} Apt {u.apartamento}
                     </button>
