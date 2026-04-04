@@ -9,6 +9,7 @@ export default function Encomendas() {
   const [usuariosList, setUsuariosList] = useState([]);
   const [blocoFiltro, setBlocoFiltro] = useState('');
   const [aptFiltro, setAptFiltro] = useState('');
+  const [selectedMorador, setSelectedMorador] = useState(null);
   
 
 
@@ -41,9 +42,22 @@ export default function Encomendas() {
 
   useEffect(() => carregar(), []);
 
+  const filteredUsuarios = usuariosList.filter(u => 
+    u.bloco?.toString().toUpperCase().includes(blocoFiltro) && 
+    u.apartamento?.toString().toUpperCase().includes(aptFiltro)
+  );
+
   const criar = () => {
     if (!form.id_morador) { toast.error('Selecione o morador'); return; }
-    encomendas.criar(form).then(() => { toast.success('Encomenda registrada'); setModal(false); setForm({ id_morador: '', tipo: 'pacote', descricao: '' }); carregar(); }).catch((e) => toast.error(e.response?.data?.erro));
+    encomendas.criar(form).then(() => { 
+      toast.success('Encomenda registrada'); 
+      setModal(false); 
+      setForm({ id_morador: '', tipo: 'pacote', descricao: '' }); 
+      setSelectedMorador(null);
+      setBlocoFiltro('');
+      setAptFiltro('');
+      carregar(); 
+    }).catch((e) => toast.error(e.response?.data?.erro));
   };
 
   const retirar = () => {
@@ -106,10 +120,64 @@ export default function Encomendas() {
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100 }}>
           <div style={{ background: 'var(--bg-card)', padding: 24, borderRadius: 16, width: 400 }}>
             <h3 style={{ marginBottom: 16 }}>Registrar Encomenda</h3>
-            <select value={form.id_morador} onChange={(e) => setForm({ ...form, id_morador: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }}>
-              <option value="">Selecione o morador</option>
-              {usuariosList.map((u) => <option key={u.id} value={u.id}>{u.nome} - Bloco {u.bloco} Apt {u.apartamento}</option>)}
-            </select>
+            <div style={{ marginBottom: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <input 
+                  type="text" 
+                  value={blocoFiltro}
+                  onChange={(e) => setBlocoFiltro(e.target.value.toUpperCase())}
+                  placeholder="Bloco"
+                  style={{ padding: 10, borderRadius: 8, background: 'var(--bg)', border: '1px solid rgba(255,255,255,0.1)' }}
+                />
+                <input 
+                  type="text" 
+                  value={aptFiltro}
+                  onChange={(e) => setAptFiltro(e.target.value.toUpperCase())}
+                  placeholder="Apt"
+                  style={{width:'100%', padding: 10, borderRadius: 8, background: 'var(--bg)', border: '1px solid rgba(255,255,255,0.1)' }}
+                />
+              </div>
+              {selectedMorador && (
+                <div style={{ padding: 12, background: 'rgba(35, 55, 165, 0.1)', borderRadius: 8, marginTop: 8, border: '1px solid rgba(35, 55, 165, 0.3)' }}>
+                  Selecionado: <strong>{selectedMorador.nome}</strong> - Bloco {selectedMorador.bloco} Apt {selectedMorador.apartamento}
+                  <button onClick={() => { setSelectedMorador(null); setForm({ ...form, id_morador: '' }); }} style={{ marginLeft: 12, padding: '4px 8px', background: 'var(--danger)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12 }}>Remover</button>
+                </div>
+              )}
+              <div style={{ maxHeight: 150, overflowY: 'auto', marginTop: 8 }}>
+                {filteredUsuarios.length === 0 ? (
+                  <p style={{ color: 'var(--text-muted)', fontSize: 14, textAlign: 'center', padding: 12 }}>Nenhum morador encontrado</p>
+                ) : (
+                  filteredUsuarios.slice(0, 5).map((u) => (
+                    <button
+                      key={u.id}
+                      onClick={() => {
+                        setSelectedMorador(u);
+                        setForm({ ...form, id_morador: u.id });
+                        setBlocoFiltro('');
+                        setAptFiltro('');
+                      }}
+                      style={{
+                        width: '100%',
+                        padding: 12,
+                        marginBottom: 4,
+                        background: selectedMorador?.id === u.id ? 'rgba(35, 55, 165, 0.2)' : 'var(--bg)',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        borderRadius: 8,
+                        textAlign: 'left',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {u.nome} - Bloco {u.bloco} Apt {u.apartamento}
+                    </button>
+                  ))
+                )}
+              </div>
+              {filteredUsuarios.length > 5 && (
+                <p style={{ color: 'var(--text-muted)', fontSize: 12, textAlign: 'center', padding: 8 }}>
+                  Mostrando 5 de {filteredUsuarios.length} resultados
+                </p>
+              )}
+            </div>
 
 
             <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, background: 'var(--bg)' }}>
